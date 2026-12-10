@@ -11,7 +11,8 @@ on:
         description: Platform family (all for complete validation)
         type: choice
         default: all
-        options: [all, windows, linux, macos, flatpak]
+        # intel: Windows x64 + macOS x86_64 only (no arm64, no universal bundle)
+        options: [all, windows, linux, macos, flatpak, intel]
       build-deps-only:
         description: 'Only build dependencies (bypasses caching)'
         type: boolean
@@ -56,7 +57,7 @@ jobs:
   build_windows:
     name: Build Windows x64
     needs: candidate
-    if: inputs.platform == 'all' || inputs.platform == 'windows'
+    if: inputs.platform == 'all' || inputs.platform == 'windows' || inputs.platform == 'intel'
     uses: ./.github/workflows/build_check_cache.yml
     with:
       os: windows-2022
@@ -68,10 +69,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arch:
-          - arm64
-          - x86_64
-    if: ${{ needs.candidate.result == 'success' && (inputs.platform == 'all' || inputs.platform == 'macos') && !cancelled() }}
+        arch: ${{ fromJSON(inputs.platform == 'intel' && '["x86_64"]' || '["arm64","x86_64"]') }}
+    if: ${{ needs.candidate.result == 'success' && (inputs.platform == 'all' || inputs.platform == 'macos' || inputs.platform == 'intel') && !cancelled() }}
     uses: ./.github/workflows/build_check_cache.yml
     with:
       os: macos-14
@@ -81,7 +80,7 @@ jobs:
   build_macos_universal:
     name: Build macOS Universal
     needs: build_macos_arch
-    if: ${{ !cancelled() && needs.build_macos_arch.result == 'success' && !inputs.build-deps-only }}
+    if: ${{ !cancelled() && needs.build_macos_arch.result == 'success' && !inputs.build-deps-only && inputs.platform != 'intel' }}
     uses: ./.github/workflows/build_orca.yml
     with:
       os: macos-14
