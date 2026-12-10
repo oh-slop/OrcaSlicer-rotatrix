@@ -226,3 +226,4 @@ jobs:
         archive: false
         if-no-files-found: error
         path: artifacts/OrcaSlicer-linux-x64-${{ github.sha }}.flatpak
+
