@@ -2,6 +2,10 @@ get_filename_component(_TEST_NAME ${CMAKE_CURRENT_LIST_DIR} NAME)
 add_executable(${_TEST_NAME}_tests
     ${_TEST_NAME}_tests_main.cpp
     slic3r_camera_tests.cpp
+    test_elegoo_mqtt.cpp
+    test_elegoo_canvas.cpp
+    test_elegoo_canvas_match.cpp
+    test_elegoo_canvas_session.cpp
     )
 
 if (MSVC)

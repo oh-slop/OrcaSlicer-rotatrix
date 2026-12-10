@@ -1,8 +1,15 @@
-# OrcaSlicer 2.4.2 — Rotatrix Build (unofficial)
+# OrcaSlicer 2.4.2 — Rotatrix + MCP Build (unofficial)
 
-This is an unofficial OrcaSlicer build with OpenAxis navigation for Rotatrix.
-It is not an official release or endorsed by the OrcaSlicer project.
+This is an unofficial OrcaSlicer build with OpenAxis navigation for Rotatrix
+and the [MaxEllis/OrcaSlicer](https://github.com/MaxEllis/OrcaSlicer) Remote API
+for AI assistants. It is not an official release or endorsed by the OrcaSlicer project.
 See [OpenAxis integration](docs/HLSD/OpenAxis.md) for build instructions.
+
+The MCP server that drives the Remote API lives in [`mcp/`](mcp/) (from
+[orcaslicer-mcp](https://github.com/maxellis/orcaslicer-mcp)). Enable the API in
+**Preferences → Remote API**: tick **Enable Remote API** and copy the token. Leave
+**Allow script, G-code and connection edits** off unless you trust everything the
+assistant reads.
 
 <div align="center">
 
