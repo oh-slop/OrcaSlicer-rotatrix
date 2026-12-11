@@ -185,8 +185,11 @@ void Server::start(const Config &cfg)
     } catch (const std::exception &e) {
         BOOST_LOG_TRIVIAL(error) << "remote-api: failed to bind port " << m_cfg.port
                                  << ": " << e.what();
-        m_ioc.reset();
+        // The acceptor's destructor deregisters from the io_context's reactor:
+        // destroy it first, as stop() does. The other order crashed a second
+        // instance, whose bind fails because the first holds the port.
         m_acceptor.reset();
+        m_ioc.reset();
         return; // disabled for this run; the Preferences page shows "failed" via running()
     }
     m_running = true;
