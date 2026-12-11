@@ -179,7 +179,11 @@ void Server::start(const Config &cfg)
         m_acceptor->open(endpoint.protocol());
         // SO_REUSEADDR: rebind while a prior socket lingers in TIME_WAIT.
         // Without it, a rapid kill+relaunch silently fails to bind 13130.
+        // Not on Windows: there it lets a second instance bind the port the
+        // first is listening on, and TIME_WAIT does not block a rebind anyway.
+#ifndef _WIN32
         m_acceptor->set_option(net::socket_base::reuse_address(true));
+#endif
         m_acceptor->bind(endpoint);
         m_acceptor->listen(net::socket_base::max_listen_connections);
     } catch (const std::exception &e) {
